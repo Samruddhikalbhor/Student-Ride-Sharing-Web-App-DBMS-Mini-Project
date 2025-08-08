@@ -17,7 +17,7 @@ app.secret_key = 'your-secret-key-here-1234567890'
 db_config = {
     'host': 'localhost',
     'user': 'root',
-    'password': 'trap123',  # Your MySQL password
+    'password': 'samroot19',  # Your MySQL password
     'database': 'ride_sharing'
 }
 

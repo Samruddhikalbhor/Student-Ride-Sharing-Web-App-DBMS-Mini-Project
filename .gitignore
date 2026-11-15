@@ -6,3 +6,10 @@ __pycache__/
 *.sqlite3
 .env
 
+
+tempCodeRunnerFile.py
+get-pip.py
+venv/
+__pycache__/
+.vscode/
+project_dump.txt

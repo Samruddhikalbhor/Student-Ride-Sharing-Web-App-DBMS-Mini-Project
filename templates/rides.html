@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Available Rides - Ride Sharing{% endblock %}
+{% block title %}Available Rides - UniRide{% endblock %}
 
 {% block content %}
 <div class="row">
@@ -61,8 +61,13 @@
                                     <td>{{ ride.destination_location }}</td>
                                     <td>{{ ride.driver_email }}</td>
                                     <td>{{ ride.vehicle_model }} ({{ ride.vehicle_no }})</td>
-                                    <td>{{ ride.seats_offered }}</td>
+                                    <td>{{ ride.seats_left }}</td>
                                     <td>
+                                        {% if ride.driver_id == session.user_id %}
+                                        <span class="badge bg-secondary">Your ride</span>
+                                        {% elif ride.seats_left <= 0 %}
+                                        <button class="btn btn-secondary" disabled>Full</button>
+                                        {% else %}
                                         <button class="btn btn-primary join-btn" 
                                                 data-ride-id="{{ ride.ride_id }}"
                                                 data-source="{{ ride.source_location }}"
@@ -71,6 +76,7 @@
                                                 data-time="{{ ride.ride_time }}">
                                             Join Ride
                                         </button>
+                                        {% endif %}
                                     </td>
                                 </tr>
                                 {% endfor %}
@@ -137,6 +143,7 @@ document.getElementById('confirmJoinBtn').addEventListener('click', async functi
         const response = await fetch('/join_ride', {
             method: 'POST',
             headers: {
+                'X-CSRFToken': getCsrfToken(),
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({

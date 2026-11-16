@@ -1,13 +1,13 @@
 {% extends "auth_base.html" %}
 
-{% block title %}Register - College Ride Sharing{% endblock %}
+{% block title %}Register - UniRide{% endblock %}
 
 {% block content %}
 <div class="auth-wrapper">
     <div class="auth-container animate-fade-in">
         <div class="auth-header">
             <h2 class="animate-slide-down">Create Account</h2>
-            <p class="auth-subtitle animate-slide-down-delay">Join College Ride Sharing today</p>
+            <p class="auth-subtitle animate-slide-down-delay">Join UniRide today</p>
         </div>
         
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -19,6 +19,7 @@
         {% endwith %}
         
         <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-group animate-slide-up">
                 <label for="roll_number">Roll Number</label>
                 <input type="text" id="roll_number" name="roll_number" class="form-control" placeholder="Enter your roll number" required>

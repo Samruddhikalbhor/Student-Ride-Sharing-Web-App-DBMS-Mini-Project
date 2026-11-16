@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - College Ride Sharing{% endblock %}
+{% block title %}Dashboard - UniRide{% endblock %}
 
 {% block content %}
 <div class="dashboard-wrapper animate-fade-in">
@@ -87,7 +87,13 @@
                                             {% endif %}
                                         </td>
                                         <td>
-                                            <span class="badge bg-success">Active</span>
+                                            {% if ride.status != 'active' %}
+                                                <span class="badge bg-secondary">{{ ride.status|capitalize }}</span>
+                                            {% elif ride.seats_left <= 0 %}
+                                                <span class="badge bg-warning text-dark">Full</span>
+                                            {% else %}
+                                                <span class="badge bg-success">Active ({{ ride.seats_left }} left)</span>
+                                            {% endif %}
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -366,6 +372,7 @@ document.addEventListener('DOMContentLoaded', function() {
             fetch('/handle_request', {
                 method: 'POST',
                 headers: {
+                    'X-CSRFToken': getCsrfToken(),
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
@@ -419,6 +426,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             fetch('/delete_ride/' + rideId, {
                 method: 'DELETE',
+                headers: {'X-CSRFToken': getCsrfToken()},
             })
             .then(response => response.json())
             .then(data => {

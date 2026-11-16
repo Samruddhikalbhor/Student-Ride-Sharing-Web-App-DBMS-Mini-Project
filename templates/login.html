@@ -1,13 +1,13 @@
 {% extends "auth_base.html" %}
 
-{% block title %}Login - College Ride Sharing{% endblock %}
+{% block title %}Login - UniRide{% endblock %}
 
 {% block content %}
 <div class="auth-wrapper">
     <div class="auth-container animate-fade-in">
         <div class="auth-header">
             <h2 class="animate-slide-down">Welcome Back!</h2>
-            <p class="auth-subtitle animate-slide-down-delay">Sign in to continue to College Ride Sharing</p>
+            <p class="auth-subtitle animate-slide-down-delay">Sign in to continue to UniRide</p>
         </div>
         
         {% with messages = get_flashed_messages(with_categories=true) %}
@@ -19,6 +19,7 @@
         {% endwith %}
         
         <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-group animate-slide-up">
                 <label for="email">Email Address</label>
                 <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>

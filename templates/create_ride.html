@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Create Ride - Ride Sharing{% endblock %}
+{% block title %}Create Ride - UniRide{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
@@ -9,6 +9,7 @@
             <div class="card-body">
                 <h5 class="card-title">Create New Ride</h5>
                 <form method="POST" action="{{ url_for('create_ride') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <div class="mb-3">
                         <label for="vehicle_id" class="form-label">Select Vehicle</label>
                         <select class="form-select" id="vehicle_id" name="vehicle_id" required>

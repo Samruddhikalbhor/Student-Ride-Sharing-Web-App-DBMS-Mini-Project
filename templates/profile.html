@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Profile - Ride Sharing{% endblock %}
+{% block title %}Profile - UniRide{% endblock %}
 
 {% block content %}
 <div class="row">
@@ -121,6 +121,7 @@
                                     <th>To</th>
                                     <th>Driver</th>
                                     <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -133,6 +134,9 @@
                                     <td>{{ ride.driver_email }}</td>
                                     <td>
                                         <span class="badge bg-success">Confirmed</span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-danger cancel-seat-btn" data-ride-id="{{ ride.ride_id }}">Cancel</button>
                                     </td>
                                 </tr>
                                 {% endfor %}
@@ -180,6 +184,7 @@
 
 <script>
 let currentRideId = null;
+let currentRequestId = null;
 let modalInstance = null;
 
 // Function to check for pending requests
@@ -194,6 +199,7 @@ async function checkPendingRequests() {
             const request = data.requests[0]; // Get the first pending request
             console.log('Found pending request:', request);
             currentRideId = request.matched_ride_id;
+            currentRequestId = request.request_id;
             
             // Update modal content
             document.getElementById('requestSource').textContent = request.rider_source;
@@ -262,9 +268,11 @@ async function handleDriverResponse(action) {
         const response = await fetch('/handle_request', {
             method: 'POST',
             headers: {
+                'X-CSRFToken': getCsrfToken(),
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
+                request_id: currentRequestId,
                 ride_id: currentRideId,
                 action: action
             })
@@ -288,6 +296,28 @@ async function handleDriverResponse(action) {
     }
 }
 
+// Passenger cancels their seat
+document.querySelectorAll('.cancel-seat-btn').forEach(btn => {
+    btn.addEventListener('click', async function() {
+        if (!confirm('Cancel your seat on this ride?')) return;
+        try {
+            const response = await fetch('/cancel_participation', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken(),
+                },
+                body: JSON.stringify({ ride_id: this.dataset.rideId })
+            });
+            const data = await response.json();
+            alert(data.message || data.error);
+            if (response.ok) window.location.reload();
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred while cancelling');
+        }
+    });
+});
 // Check for pending requests when the page loads
 document.addEventListener('DOMContentLoaded', function() {
     console.log('Page loaded, checking for pending requests...');

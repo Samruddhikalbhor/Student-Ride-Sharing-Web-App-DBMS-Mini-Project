@@ -96,7 +96,7 @@ college-ride-sharing/
 ![Registration Page](screenshots/Register.png)
 
 ### Dashboard Page
-![Dashboard](screenshots/DasBoard.png)
+![Dashboard](screenshots/DashBoard.png)
 
 ### Request Page
 ![Request](screenshots/Reqest_.png)
